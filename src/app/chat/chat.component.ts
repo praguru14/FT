@@ -15,50 +15,7 @@ export class ChatComponent {
 messages:any[] = [];
 userInput = '';
 loading = false;
-suggestedQuestions: string[] = [
-  "How much did I spend today?",
-  "How much did I spend yesterday?",
-  "How much did I spend this week?",
-  "How much did I spend last week?",
-  "How much did I spend this month?",
-  "How much did I spend last month?",
-  "How much did I spend in March 2026?",
-
-  "Which category did I spend the most on?",
-  "Which category did I spend the least on?",
-  "How much did I spend per category this month?",
-  "Show spending by category",
-
-  "Which merchant did I spend the most money on?",
-  "Which merchant did I pay the most this month?",
-  "Show my top 5 merchants",
-
-  "What are my top 5 transactions?",
-  "Show the 10 highest transactions",
-  "Show transactions above 5000",
-  "Show transactions above 10000",
-
-  "What is my average spending this month?",
-  "What is my average transaction amount?",
-  "Which day had the highest spending this month?",
-  "Which day did I spend the most money?",
-
-  "Show all debit transactions",
-  "Show all credit transactions",
-
-  "How much did I spend on UPI payments?",
-  "How much did I spend on transport?",
-  "How much did I spend on groceries this month?",
-  "How much did I spend on food this week?",
-
-  "Show my recent transactions",
-  "Show transactions from the last 7 days",
-  "Show transactions from the last 30 days",
-
-  "Which category increased the most this month?",
-  "What are my biggest expenses this week?",
-  "Where am I spending the most money?"
-];
+suggestedQuestions: string[] = ["Summarize my spending this month","Show spending by category this month","Show my top merchants this month","How am I doing against budgets?","Show recurring payments","Show credit card statements"];
 
 
 showSuggestions = true;
@@ -90,9 +47,9 @@ send(){
   this.userInput='';
   this.loading=true;
 
-  this.aiService.askAI(msg).subscribe((res:any)=>{
+  this.aiService.askAI(msg).subscribe({next:(res:any)=>{
 
-    console.log("RAW API:", res);
+    
 
     // If backend sends string
     if(typeof res === 'string'){
@@ -114,7 +71,7 @@ send(){
 
     this.loading=false;
 
-  });
+  },error:(err)=>{this.messages.push({role:"ai",text:err.status===503?"AI model unavailable. Use the Finance hub analytics, which do not need a model.":"Unable to complete this request."});this.loading=false;}});
 
 }
 
@@ -131,6 +88,7 @@ ngAfterViewChecked(){
 }
 
 scrollToBottom(){
+  if(!this.chatBody?.nativeElement)return;
   this.chatBody.nativeElement.scroll({
     top: this.chatBody.nativeElement.scrollHeight,
     behavior: 'smooth'
