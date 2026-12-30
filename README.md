@@ -8,6 +8,10 @@ Angular 19 frontend for a personal finance tracking dashboard. This repository c
 - npm
 - Angular CLI
 
+## Access
+
+The application opens directly with no authentication. The backend is intentionally public; anyone who can reach it can read and modify ledger data. Do not put credentials or access tokens in this public frontend.
+
 ## Local development
 
     npm ci

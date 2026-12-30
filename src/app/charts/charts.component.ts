@@ -16,7 +16,7 @@ import { FormsModule } from '@angular/forms';
     <div class="text-center mb-4">
       <label>
         Select Month:
-        <input type="month" [(ngModel)]="selectedMonth" />
+        <input type="month" min="2026-09" [(ngModel)]="selectedMonth" />
       </label>
       <button (click)="fetchMonthData()" class="ml-2">Load Data</button>
     </div>
@@ -88,6 +88,7 @@ export class ChartsComponent implements OnInit {
 
   fetchMonthData() {
     if (!this.selectedMonth) return;
+    if(this.selectedMonth<'2026-09')this.selectedMonth='2026-09';
 
     const [year, month] = this.selectedMonth.split('-').map(Number);
     const fromDate = `${year}-${month.toString().padStart(2, '0')}-01`;

@@ -29,6 +29,7 @@ export class FinanceToolsComponent implements OnInit,OnDestroy {
  ngOnDestroy(){this.polling?.unsubscribe();}
  load(){
   this.loading=true;this.error='';
+  if(this.month<'2026-09')this.month='2026-09';
   const params={month:this.month};
   forkJoin({
    summary:this.http.get<any>(this.api+'/summary',{params}),
@@ -43,7 +44,7 @@ export class FinanceToolsComponent implements OnInit,OnDestroy {
    failures:this.http.get<any[]>(this.tx+'/imports/failures')
   }).subscribe({next:r=>{Object.assign(this,r);this.loading=false;},error:e=>{this.loading=false;this.error=this.describe(e);}});
  }
- describe(e:any){return e.status===409?'A sync is already running or the request conflicts with existing data.':e.status===503?'Mail or model configuration is missing.':e.status===401?'Your session is locked.':'Request failed. Check the form and backend deployment.';}
+ describe(e:any){return e.status===409?'A sync is already running or the request conflicts with existing data.':e.status===503?'Mail or model configuration is missing.':'Request failed. Check the form and backend deployment.';}
  private submit(method:'POST'|'PUT',path:string,body:any,success:string,requestKey?:string){
   if(this.saving)return;this.saving=true;this.error='';this.message='';
   this.http.request(method,path,{body}).subscribe({next:()=>{if(requestKey)this.pendingRequests.delete(requestKey);this.saving=false;this.message=success;this.load();},error:e=>{this.saving=false;this.error=this.describe(e);}});
