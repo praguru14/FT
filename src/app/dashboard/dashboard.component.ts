@@ -183,8 +183,6 @@ this.calculateRemaining();
       this.selectedMonth = `${now.getFullYear()}-${(now.getMonth() + 1)
         .toString()
         .padStart(2, '0')}`;
-      if(nextMonth<'2026-09')return;
-      this.selectedMonth=nextMonth;
       this.loadMonthData();
       this.loadTopPayees();
 
