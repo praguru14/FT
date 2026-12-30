@@ -109,7 +109,6 @@ getTodaySpend(): number {
     this.transactionService.getPreviousDayBalance(today)
       .subscribe({
         next: (res: number) => {
-          console.log("API RESPONSE:", res);
 
           this.previousDayBalance = res;
           this.loadingBalance = false;
@@ -138,7 +137,6 @@ this.calculateRemaining();
     this.transactionService.getPreviousDayBalance(today)
       .subscribe({
         next: (res: number) => {
-          console.log("AUTO REFRESH BAL:", res);
 
           if (res !== null && res !== undefined) {
 
@@ -287,7 +285,6 @@ this.calculateRemaining();
             .sort((a, b) => b.totalAmount - a.totalAmount)
             .slice(0, 10); // top 10
 
-          console.log('Top Payees:', this.topPayees);
         });
     }
 
@@ -549,10 +546,11 @@ this.calculateRemaining();
     }
 
     refresh(){
-      this.transactionService.refresh().subscribe(()=>{
+      this.transactionService.refresh().subscribe({next: job=>{
+        if(job?.status!=='COMPLETE') window.alert('Import ended with status '+job?.status+'. See Finance hub → Imports for details.');
         this.loadMonthData();
         this.loadTopPayees();
-      });
+      },error:()=>window.alert('Import could not be confirmed. Check Finance hub → Imports before retrying.')});
     }
 
     private lastHoveredDate: string | null = null;
