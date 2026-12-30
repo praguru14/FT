@@ -3,10 +3,10 @@
 
 <!-- 📅 Month Navigation -->
 <div class="text-center mb-4">
-  <button (click)="changeMonth(-1)" class="btn btn-outline-primary btn-sm">◀ Prev</button>
+  <button (click)="changeMonth(-1)" [disabled]="selectedMonth<='2026-09'" class="btn btn-outline-primary btn-sm">◀ Prev</button>
 
   <input
-    type="month"
+    type="month" min="2026-09"
     [(ngModel)]="selectedMonth"
     (ngModelChange)="loadMonthData()"
     class="mx-2 form-control d-inline-block"
@@ -137,7 +137,7 @@
           (click)="changeDay(-1); $event.stopPropagation()">◀</button>
 
         <input
-          type="date"
+          type="date" min="2026-09-01"
           [value]="hoveredDate"
           (change)="onDateInputChange($event); $event.stopPropagation()"
           class="form-control form-control-sm"

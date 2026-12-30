@@ -183,6 +183,8 @@ this.calculateRemaining();
       this.selectedMonth = `${now.getFullYear()}-${(now.getMonth() + 1)
         .toString()
         .padStart(2, '0')}`;
+      if(nextMonth<'2026-09')return;
+      this.selectedMonth=nextMonth;
       this.loadMonthData();
       this.loadTopPayees();
 
@@ -233,9 +235,11 @@ this.calculateRemaining();
       if (!this.selectedMonth) return;
       const [year, month] = this.selectedMonth.split('-').map(Number);
       const newDate = new Date(year, month - 1 + offset, 1);
-      this.selectedMonth = `${newDate.getFullYear()}-${(newDate.getMonth() + 1)
+      const nextMonth = `${newDate.getFullYear()}-${(newDate.getMonth() + 1)
         .toString()
         .padStart(2, '0')}`;
+      if(nextMonth<'2026-09')return;
+      this.selectedMonth=nextMonth;
       this.loadMonthData();
       this.loadTopPayees();
     }
@@ -290,6 +294,7 @@ this.calculateRemaining();
 
     loadMonthData() {
       if (!this.selectedMonth) return;
+      if(this.selectedMonth<'2026-09')this.selectedMonth='2026-09';
       const [year, month] = this.selectedMonth.split('-').map(Number);
       const fromDate = `${year}-${month.toString().padStart(2, '0')}-01`;
       const lastDay = new Date(year, month, 0).getDate();
@@ -679,6 +684,7 @@ this.calculateRemaining();
 
     // --- Centralized function for daily data ---
     loadTransactionsForDate(date: string) {
+      if(date<'2026-09-01')date='2026-09-01';
       this.hoveredDate = date;
       this.lastHoveredDate = date;
       this.isTableVisible = true;
